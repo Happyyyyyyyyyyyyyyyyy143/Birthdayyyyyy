@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* STAR SKY */
+.star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.2}
+    to{opacity:1}
+}
+
+/* COMMON */
+.section{
+    display:none;
+    padding:40px 20px;
+}
+.show{display:block;}
+
+h1{
+    font-size:3rem;
+    margin-top:40px;
+    text-shadow:0 0 20px pink;
+}
+p{
+    max-width:800px;
+    margin:20px auto;
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+/* BUTTON */
+.btn{
+    padding:15px 35px;
+    background:hotpink;
+    border:none;
+    border-radius:30px;
+    font-size:1.1rem;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 25px hotpink;
+    transition:.3s;
+}
+.btn:hover{transform:scale(1.1);}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:30px;
+    margin:30px auto;
+    box-shadow:0 0 30px rgba(255,105,180,.5);
+}
+
+/* CANDLES */
+.candle{
+    width:20px;
+    height:60px;
+    background:white;
+    margin:0 10px;
+    display:inline-block;
+    position:relative;
+    border-radius:5px;
+}
+.flame{
+    width:14px;
+    height:14px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-15px;
+    left:3px;
+    animation:flicker .5s infinite alternate;
+}
+@keyframes flicker{
+    from{transform:scale(1)}
+    to{transform:scale(1.2)}
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 5s linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* FLOAT */
+.float{
+    animation:float 3s infinite ease-in-out;
+}
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+    100%{transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="page1" class="section show">
+    <h1>🔐 Secret Access</h1>
+    <p>Only someone special can enter 💖</p>
+    <input id="pass" placeholder="Enter password"
+    style="padding:12px;border-radius:20px;border:none;font-size:1rem;">
+    <br><br>
+    <button class="btn" onclick="check()">Unlock ✨</button>
+</div>
+
+<!-- BIRTHDAY -->
+<div id="page2" class="section">
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+    <p class="float">May your day be filled with smiles, warmth & magic 💫</p>
+    <button class="btn" onclick="next(3)">Click here Princess 👑</button>
+</div>
+
+<!-- CANDLES -->
+<div id="page3" class="section">
+    <h1>🕯️ Make a Wish</h1>
+    <p>Tap to blow the candles 🌬️</p>
+    <div id="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+    </div><br><br>
+    <button class="btn" onclick="blow()">Blow Candles 🎂</button>
+</div>
+
+<!-- LETTER -->
+<div id="page4" class="section">
+    <div class="card">
+        <p>
+        I don’t have big speeches or dramatic lines…  
+        I just know that when I think of comfort and calm —  
+        your name appears first 💫🤍  
+        <br><br>
+        You’ve become someone I genuinely care about 💖  
+        Soft, real, and rare.
+        </p>
+    </div>
+    <button class="btn" onclick="next(5)">One Last Question 💌</button>
+</div>
+
+<!-- QUESTION -->
+<div id="page5" class="section">
+    <h1>🐱💗</h1>
+    <p><b>Do you love me?</b></p>
+    <button class="btn" onclick="yes()">Yes 💖</button>
+    <button class="btn" onclick="alert('Please click YES princess 🥺')">No 😿</button>
+</div>
+
+<!-- FINAL -->
+<div id="page6" class="section">
+    <h1 class="float">💞 US 💞</h1>
+    <p>
+    No pressure. No rush.  
+    Just honesty, warmth, and something real 🌸  
+    <br><br>
+    Thank you for existing 💖
+    </p>
+</div>
+
+<script>
+/* STARS */
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(s);
+}
+
+/* PASSWORD */
+function check(){
+    if(document.getElementById("pass").value==="princess"){
+        next(2);
+    }else{
+        alert("Wrong password 😅");
+    }
+}
+
+/* NAV */
+function next(n){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+    document.getElementById("page"+n).classList.add("show");
+}
+
+/* CANDLE */
+function blow(){
+    document.querySelectorAll(".flame").forEach(f=>f.remove());
+    confetti();
+    setTimeout(()=>next(4),1500);
+}
+
+/* CONFETTI */
+function confetti(){
+    for(let i=0;i<120;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=["pink","hotpink","white","violet"][Math.floor(Math.random()*4)];
+        c.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+/* YES */
+function yes(){
+    confetti();
+    next(6);
+}
+</script>
+
+</body>
+</html>
